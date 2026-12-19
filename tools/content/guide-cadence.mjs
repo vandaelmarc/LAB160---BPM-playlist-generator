@@ -10,7 +10,7 @@ export const cadence = {
   ],
   related: ["hr", "music"],
   nl: {
-    title: "Loopcadans: welk tempo past bij jou? | BPM Playlist",
+    title: "Loopcadans: welk tempo past bij jou? | BPM Playlist Generator",
     desc: "Wat is loopcadans, hoeveel stappen per minuut is normaal en hoe zet je dat om naar de juiste BPM voor je muziek? Praktische uitleg met een snelle telmethode.",
     h1: "Loopcadans: hoeveel stappen per minuut past bij jou?",
     lead: "Cadans is het aantal stappen dat je per minuut zet. Omdat het tempo van muziek in slagen per minuut (BPM) wordt gemeten, kun je beide makkelijk op elkaar afstemmen: één stap per beat.",
@@ -31,7 +31,7 @@ export const cadence = {
     ],
   },
   en: {
-    title: "Running cadence: what tempo suits you? | BPM Playlist",
+    title: "Running cadence: what tempo suits you? | BPM Playlist Generator",
     desc: "What is running cadence, how many steps per minute is normal and how do you turn it into the right BPM for your music? Plain explanation with a quick counting method.",
     h1: "Running cadence: how many steps per minute suit you?",
     lead: "Cadence is the number of steps you take per minute. Because music tempo is measured in beats per minute (BPM), the two are easy to match: one step per beat.",
@@ -52,7 +52,7 @@ export const cadence = {
     ],
   },
   fr: {
-    title: "Cadence de course : quel tempo te convient ? | BPM Playlist",
+    title: "Cadence de course : quel tempo choisir ? | BPM Playlist Generator",
     desc: "Qu'est-ce que la cadence de course, combien de pas par minute est normal et comment la convertir en BPM pour ta musique ? Explication simple avec une méthode de comptage.",
     h1: "Cadence de course : combien de pas par minute te conviennent ?",
     lead: "La cadence est le nombre de pas que tu fais par minute. Comme le tempo d'un morceau se mesure en battements par minute (BPM), les deux se règlent facilement l'un sur l'autre : un pas par battement.",
@@ -73,7 +73,7 @@ export const cadence = {
     ],
   },
   de: {
-    title: "Laufkadenz: Welches Tempo passt zu dir? | BPM Playlist",
+    title: "Laufkadenz: Welches Tempo passt zu dir? | BPM Playlist Generator",
     desc: "Was ist Laufkadenz, wie viele Schritte pro Minute sind normal und wie wird daraus die passende BPM für deine Musik? Verständlich erklärt, mit einer schnellen Zählmethode.",
     h1: "Laufkadenz: Wie viele Schritte pro Minute passen zu dir?",
     lead: "Die Kadenz ist die Zahl der Schritte, die du pro Minute machst. Da das Tempo von Musik in Schlägen pro Minute (BPM) gemessen wird, lassen sich beide leicht abstimmen: ein Schritt pro Beat.",

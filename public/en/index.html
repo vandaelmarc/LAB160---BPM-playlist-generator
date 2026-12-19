@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0b2a30">
-  <title>BPM Playlist: find songs by tempo for running and walking</title>
+  <title>BPM Playlist Generator: find songs by tempo to run or walk</title>
   <meta name="description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://bpm-playlist-maker.pages.dev/en/">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="de" href="https://bpm-playlist-maker.pages.dev/de/">
   <link rel="alternate" hreflang="x-default" href="https://bpm-playlist-maker.pages.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="BPM Playlist">
-  <meta property="og:title" content="BPM Playlist: find songs by tempo for running and walking">
+  <meta property="og:site_name" content="BPM Playlist Generator">
+  <meta property="og:title" content="BPM Playlist Generator: find songs by tempo to run or walk">
   <meta property="og:description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.">
   <meta property="og:url" content="https://bpm-playlist-maker.pages.dev/en/">
   <meta property="og:locale" content="en_GB">
@@ -26,12 +26,12 @@
   <meta property="og:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BPM Playlist: run to the rhythm">
+  <meta property="og:image:alt" content="BPM Playlist Generator: run to the rhythm">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BPM Playlist: find songs by tempo for running and walking">
+  <meta name="twitter:title" content="BPM Playlist Generator: find songs by tempo to run or walk">
   <meta name="twitter:description" content="Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.">
   <meta name="twitter:image" content="https://bpm-playlist-maker.pages.dev/og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BPM Playlist","url":"https://bpm-playlist-maker.pages.dev/en/","description":"Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.","inLanguage":"en","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://bpm-playlist-maker.pages.dev/og.jpg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BPM Playlist Generator","url":"https://bpm-playlist-maker.pages.dev/en/","description":"Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.","inLanguage":"en","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://bpm-playlist-maker.pages.dev/og.jpg"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How does it work?","acceptedAnswer":{"@type":"Answer","text":"Drag the two handles to the tempo range you want (the line below says which activity it suits), optionally pick genres and a period, and click Find tracks. Add what you like: the most popular tracks come first. Then copy the Spotify links or download a CSV."}},{"@type":"Question","name":"How do I use operators in the genre field?","acceptedAnswer":{"@type":"Answer","text":"In the genre field you can combine several genres: pop, rock → pop or rock (separate with a comma, | or the word or) dance pop → both words must be in the same genre tag pop -rap → pop, but no rap (also: pop not rap) belgian, dutch → e.g. tracks by artists with a Belgian or Dutch tag There is no real country field: country words like belgian, dutch, german or french only work if the artist is tagged that way. Leave the field empty to see everything."}},{"@type":"Question","name":"How do I put my playlist in Spotify?","acceptedAnswer":{"@type":"Answer","text":"Under Your playlist, click Copy Spotify links. Open the Spotify app on your computer and create a new playlist. Click with your mouse just below the Add tracks button in the empty list so the list is active, and only then paste with Ctrl+V (Windows) or ⌘+V (Mac). The tracks appear. See also the video above. Doesn't work (e.g. on your phone or in Spotify in the browser)? Download the CSV, open the file and click the Spotify links one by one: in Spotify choose the three dots, then Add to playlist."}},{"@type":"Question","name":"What is in the CSV file?","acceptedAnswer":{"@type":"Answer","text":"The CSV file holds title, artist, BPM and a Spotify link per track. You can open it in Excel, Numbers or Google Sheets."}},{"@type":"Question","name":"Can I also put the playlist in Apple Music or another service?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Services like TuneMyMusic or Soundiiz can transfer track lists between streaming services. Look up how to import a list there, and check whether they accept your CSV or Spotify links, as this differs per service."}},{"@type":"Question","name":"How reliable is the list?","acceptedAnswer":{"@type":"Answer","text":"The list is a snapshot up to and including 2025: newer tracks are missing. Tempos are Spotify estimates and are sometimes off (double or half). The year is the album's release year. Tracks without an artist name in the source were left out, so not every track is included. Some tracks have no release year; they only appear when the year range is fully open."}}]}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -40,7 +40,7 @@
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="/en/"><img src="/logo.svg" alt="" width="44" height="44"><span data-i18n="app.name">BPM Playlist</span></a>
+    <a class="brand" href="/en/"><img src="/logo.svg" alt="" width="44" height="44"><span data-i18n="app.name">BPM Playlist Generator</span></a>
     <nav class="langs" aria-label="Language"><a href="/" hreflang="nl" lang="nl" data-lang="nl" aria-current="false">NL</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current="false">FR</a><a href="/de/" hreflang="de" lang="de" data-lang="de" aria-current="false">DE</a></nav>
   </header>
 

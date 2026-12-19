@@ -1,5 +1,5 @@
 // Site-brede gegevens en teksten voor de gegenereerde pagina's (alles per taal: nl, en, fr, de).
-export const SITE = { origin: "https://bpm-playlist-maker.pages.dev", name: "BPM Playlist", date: "2026-11-30" };
+export const SITE = { origin: "https://bpm-playlist-maker.pages.dev", name: "BPM Playlist Generator", date: "2026-11-30" };
 export const LANGS = ["nl", "en", "fr", "de"];
 export const PREFIX = { nl: "", en: "/en", fr: "/fr", de: "/de" };
 export const LOCALE = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
@@ -9,24 +9,24 @@ export const TRACKS = 530586;
 // Metadata van de tool-pagina (startpagina per taal)
 export const TOOL = {
   nl: {
-    title: "BPM Playlist: zoek nummers op tempo voor joggen en wandelen",
+    title: "BPM Playlist Generator: nummers op tempo voor joggen en wandelen",
     desc: "Kies je tempo in BPM, een genre en een periode en vind nummers op jouw ritme uit ruim 500.000 titels. Gratis, zonder account. Kopieer de links naar Spotify.",
-    ogAlt: "BPM Playlist: loop op het ritme",
+    ogAlt: "BPM Playlist Generator: loop op het ritme",
   },
   en: {
-    title: "BPM Playlist: find songs by tempo for running and walking",
+    title: "BPM Playlist Generator: find songs by tempo to run or walk",
     desc: "Pick your tempo in BPM, a genre and a period and find songs at your pace from over 500,000 tracks. Free, no account. Copy the links straight into Spotify.",
-    ogAlt: "BPM Playlist: run to the rhythm",
+    ogAlt: "BPM Playlist Generator: run to the rhythm",
   },
   fr: {
-    title: "BPM Playlist : trouve des titres selon le tempo pour courir",
+    title: "BPM Playlist Generator : titres selon le tempo pour courir",
     desc: "Choisis ton tempo en BPM, un genre et une période et trouve des titres à ton rythme parmi plus de 500 000. Gratuit, sans compte. Copie les liens dans Spotify.",
-    ogAlt: "BPM Playlist : cours en rythme",
+    ogAlt: "BPM Playlist Generator : cours en rythme",
   },
   de: {
-    title: "BPM Playlist: Songs nach Tempo für Joggen und Walking finden",
+    title: "BPM Playlist Generator: Songs nach Tempo für Joggen und Walking",
     desc: "Wähle dein Tempo in BPM, ein Genre und einen Zeitraum und finde Songs in deinem Takt aus über 500.000 Titeln. Kostenlos, ohne Konto. Links direkt in Spotify.",
-    ogAlt: "BPM Playlist: lauf im Takt",
+    ogAlt: "BPM Playlist Generator: lauf im Takt",
   },
 };
 
@@ -34,7 +34,7 @@ export const TOOL = {
 export const UI = {
   nl: {
     guides: "Gidsen", playlists: "Playlists per tempo", exploreTitle: "Meer over tempo, cadans en muziek", exploreSub: "Korte gidsen en nummerlijsten per tempo.",
-    home: "BPM Playlist", sources: "Bronnen", related: "Verder lezen", openTool: "Open de tool", updated: "Bijgewerkt", breadcrumb: "Kruimelpad",
+    home: "BPM Playlist Generator", sources: "Bronnen", related: "Verder lezen", openTool: "Open de tool", updated: "Bijgewerkt", breadcrumb: "Kruimelpad",
     ctaTitle: "Zoek nummers op jouw tempo", ctaText: "Kies je tempo met de schuif, voeg nummers toe en kopieer ze naar Spotify. Gratis en zonder account.", ctaBtn: "Naar de tool",
     bpmTitle: (n) => `${n} BPM playlist: nummers op jouw tempo`, bpmDesc: (n, a) => `Populaire nummers met ${n} BPM, geschikt voor ${a}. Bekijk de lijst en maak in de tool je eigen playlist rond ${n} slagen per minuut.`,
     bpmH1: (n) => `${n} BPM playlist`, bpmFor: "Past bij", bpmList: (n) => `Populaire nummers rond ${n} BPM`, bpmListNote: "Gesorteerd op populariteit in de dataset. Tempo's zijn schattingen en kunnen een paar slagen afwijken.",
@@ -44,7 +44,7 @@ export const UI = {
   },
   en: {
     guides: "Guides", playlists: "Playlists by tempo", exploreTitle: "More on tempo, cadence and music", exploreSub: "Short guides and track lists by tempo.",
-    home: "BPM Playlist", sources: "Sources", related: "Keep reading", openTool: "Open the tool", updated: "Updated", breadcrumb: "Breadcrumb",
+    home: "BPM Playlist Generator", sources: "Sources", related: "Keep reading", openTool: "Open the tool", updated: "Updated", breadcrumb: "Breadcrumb",
     ctaTitle: "Find songs at your tempo", ctaText: "Set your tempo with the slider, add tracks and copy them to Spotify. Free, no account.", ctaBtn: "Open the tool",
     bpmTitle: (n) => `${n} BPM playlist: songs at your pace`, bpmDesc: (n, a) => `Popular songs at ${n} BPM, suited to ${a}. Browse the list and build your own playlist around ${n} beats per minute in the tool.`,
     bpmH1: (n) => `${n} BPM playlist`, bpmFor: "Suits", bpmList: (n) => `Popular songs around ${n} BPM`, bpmListNote: "Sorted by popularity in the dataset. Tempos are estimates and can be a few beats off.",
@@ -54,7 +54,7 @@ export const UI = {
   },
   fr: {
     guides: "Guides", playlists: "Playlists par tempo", exploreTitle: "En savoir plus sur le tempo, la cadence et la musique", exploreSub: "Courts guides et listes de titres par tempo.",
-    home: "BPM Playlist", sources: "Sources", related: "À lire aussi", openTool: "Ouvrir l'outil", updated: "Mis à jour", breadcrumb: "Fil d'Ariane",
+    home: "BPM Playlist Generator", sources: "Sources", related: "À lire aussi", openTool: "Ouvrir l'outil", updated: "Mis à jour", breadcrumb: "Fil d'Ariane",
     ctaTitle: "Trouve des titres à ton tempo", ctaText: "Règle ton tempo avec le curseur, ajoute des titres et copie-les dans Spotify. Gratuit, sans compte.", ctaBtn: "Ouvrir l'outil",
     bpmTitle: (n) => `Playlist ${n} BPM : titres à ton rythme`, bpmDesc: (n, a) => `Titres populaires à ${n} BPM, adaptés à ${a}. Parcours la liste et crée ta playlist autour de ${n} BPM dans l'outil.`,
     bpmH1: (n) => `Playlist ${n} BPM`, bpmFor: "Convient à", bpmList: (n) => `Titres populaires autour de ${n} BPM`, bpmListNote: "Classés par popularité dans la base de données. Les tempos sont des estimations et peuvent différer de quelques battements.",
@@ -64,7 +64,7 @@ export const UI = {
   },
   de: {
     guides: "Ratgeber", playlists: "Playlists nach Tempo", exploreTitle: "Mehr zu Tempo, Kadenz und Musik", exploreSub: "Kurze Ratgeber und Titellisten nach Tempo.",
-    home: "BPM Playlist", sources: "Quellen", related: "Weiterlesen", openTool: "Tool öffnen", updated: "Aktualisiert", breadcrumb: "Brotkrumen-Navigation",
+    home: "BPM Playlist Generator", sources: "Quellen", related: "Weiterlesen", openTool: "Tool öffnen", updated: "Aktualisiert", breadcrumb: "Brotkrumen-Navigation",
     ctaTitle: "Finde Songs in deinem Tempo", ctaText: "Stelle dein Tempo mit dem Regler ein, füge Titel hinzu und kopiere sie nach Spotify. Kostenlos, ohne Konto.", ctaBtn: "Zum Tool",
     bpmTitle: (n) => `${n}-BPM-Playlist: Songs in deinem Takt`, bpmDesc: (n, a) => `Beliebte Songs mit ${n} BPM, passend für ${a}. Durchstöbere die Liste und baue im Tool deine eigene Playlist um ${n} Schläge pro Minute.`,
     bpmH1: (n) => `${n}-BPM-Playlist`, bpmFor: "Passt zu", bpmList: (n) => `Beliebte Songs um ${n} BPM`, bpmListNote: "Nach Beliebtheit im Datensatz sortiert. Tempi sind Schätzungen und können um einige Schläge abweichen.",

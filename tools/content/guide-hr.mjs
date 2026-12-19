@@ -15,7 +15,7 @@ export const hr = {
   // tabelgegevens (zones 1 t/m 5); percentages zijn van de maximale hartslag
   zones: [[50, 60], [60, 70], [70, 80], [80, 90], [90, 100]],
   nl: {
-    title: "Hartslagzones berekenen en gebruiken | BPM Playlist",
+    title: "Hartslagzones berekenen en gebruiken | BPM Playlist Generator",
     desc: "Bereken je hartslagzones met je leeftijd, begrijp zone 1 tot 5 en ontdek hoe muziek en tempo daarbij passen. Met rekenmachine, zonder account.",
     h1: "Hartslagzones berekenen: zo gebruik je ze bij het lopen",
     lead: "Hartslagzones verdelen je inspanning in vijf niveaus, van heel rustig tot maximaal. Zo weet je of je een herstelloopje doet of een zware interval, los van het tempo van je muziek.",
@@ -34,7 +34,7 @@ export const hr = {
     ],
   },
   en: {
-    title: "Heart rate zones: calculate and use them | BPM Playlist",
+    title: "Heart rate zones: calculate and use them | BPM Playlist Generator",
     desc: "Calculate your heart rate zones from your age, understand zones 1 to 5 and see how music and tempo fit in. With calculator, no account needed.",
     h1: "Heart rate zones: how to calculate and use them when running",
     lead: "Heart rate zones split your effort into five levels, from very easy to maximal. They tell you whether you are doing a recovery jog or a hard interval, separately from the tempo of your music.",
@@ -53,7 +53,7 @@ export const hr = {
     ],
   },
   fr: {
-    title: "Zones de fréquence cardiaque : calcul et usage | BPM Playlist",
+    title: "Zones de fréquence cardiaque : le calcul | BPM Playlist Generator",
     desc: "Calcule tes zones de fréquence cardiaque à partir de ton âge, comprends les zones 1 à 5 et vois comment la musique et le tempo s'y intègrent. Avec calculateur, sans compte.",
     h1: "Zones de fréquence cardiaque : comment les calculer et les utiliser en courant",
     lead: "Les zones de fréquence cardiaque répartissent ton effort en cinq niveaux, de très facile à maximal. Elles disent si tu fais un footing de récupération ou un fractionné dur, indépendamment du tempo de ta musique.",
@@ -72,7 +72,7 @@ export const hr = {
     ],
   },
   de: {
-    title: "Herzfrequenzzonen berechnen und nutzen | BPM Playlist",
+    title: "Herzfrequenzzonen berechnen und nutzen | BPM Playlist Generator",
     desc: "Berechne deine Herzfrequenzzonen aus deinem Alter, verstehe Zone 1 bis 5 und sieh, wie Musik und Tempo dazu passen. Mit Rechner, ohne Konto.",
     h1: "Herzfrequenzzonen berechnen: So nutzt du sie beim Laufen",
     lead: "Herzfrequenzzonen teilen deine Belastung in fünf Stufen von sehr locker bis maximal. Sie zeigen, ob du gerade einen Regenerationslauf oder ein hartes Intervall läufst, unabhängig vom Tempo deiner Musik.",

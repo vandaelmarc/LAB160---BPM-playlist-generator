@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filtert de Embeat-parquetbestanden tot een klein CSV-bestand voor BPM Playlist.
+"""Filtert de Embeat-parquetbestanden tot een klein CSV-bestand voor BPM Playlist Generator.
 
 Gebruik (in de map met de .parquet-bestanden):
     pip3 install duckdb

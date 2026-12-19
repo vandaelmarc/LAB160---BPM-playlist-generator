@@ -13,7 +13,7 @@ export const music = {
   ],
   related: ["cadence", "hr"],
   nl: {
-    title: "Muziek en prestaties: het effect van tempo | BPM Playlist",
+    title: "Muziek en prestaties: effect van tempo | BPM Playlist Generator",
     desc: "Wat doet muziek met je training? Welk tempo (BPM) werkt het best, helpt synchroniseren met je stappen en wat zegt het onderzoek echt? Een voorzichtige samenvatting.",
     h1: "Muziek en prestaties: wat doet het tempo met je training?",
     lead: "Muziek kan sporten lichter en leuker laten voelen, maar het effect hangt af van tempo, intensiteit en je eigen smaak. Dit zegt het onderzoek, en wat je er in de praktijk mee kunt.",
@@ -33,7 +33,7 @@ export const music = {
     ],
   },
   en: {
-    title: "Music and performance: the effect of tempo | BPM Playlist",
+    title: "Music and performance: effect of tempo | BPM Playlist Generator",
     desc: "What does music do for your training? Which tempo (BPM) works best, does syncing with your steps help and what does the research really say? A careful summary.",
     h1: "Music and performance: what does tempo do for your training?",
     lead: "Music can make exercise feel lighter and more fun, but the effect depends on tempo, intensity and your own taste. Here is what the research says, and what you can do with it.",
@@ -53,7 +53,7 @@ export const music = {
     ],
   },
   fr: {
-    title: "Musique et performance : l'effet du tempo | BPM Playlist",
+    title: "Musique et performance : l'effet du tempo | BPM Playlist Generator",
     desc: "Que fait la musique à ton entraînement ? Quel tempo (BPM) fonctionne le mieux, synchroniser avec tes pas aide-t-il et que dit vraiment la recherche ? Un résumé prudent.",
     h1: "Musique et performance : que fait le tempo à ton entraînement ?",
     lead: "La musique peut rendre l'effort plus léger et plus agréable, mais l'effet dépend du tempo, de l'intensité et de tes goûts. Voici ce que dit la recherche, et ce que tu peux en faire.",
@@ -73,7 +73,7 @@ export const music = {
     ],
   },
   de: {
-    title: "Musik und Leistung: die Wirkung des Tempos | BPM Playlist",
+    title: "Musik und Leistung: Wirkung des Tempos | BPM Playlist Generator",
     desc: "Was bewirkt Musik im Training? Welches Tempo (BPM) passt am besten, hilft Synchronisieren mit den Schritten und was sagt die Forschung? Eine vorsichtige Übersicht.",
     h1: "Musik und Leistung: Was macht das Tempo mit deinem Training?",
     lead: "Musik kann Sport leichter und angenehmer wirken lassen, doch die Wirkung hängt von Tempo, Intensität und deinem Geschmack ab. Das sagt die Forschung, und das kannst du daraus machen.",

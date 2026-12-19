@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 pub = pathlib.Path("public").resolve()
 og = f"""<html><body style="margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:Inter,Helvetica,Arial,sans-serif">
 <div style="position:absolute;inset:0;background:linear-gradient(rgba(4,34,40,.72),rgba(3,24,29,.9)),url('file://{pub}/bg.jpg') 68% center/cover"></div>
-<div style="position:absolute;left:70px;top:64px;display:flex;align-items:center;gap:18px;color:#fff;font-weight:800;font-size:34px"><img src="file://{pub}/favicon.svg" width="64" height="64">BPM Playlist</div>
+<div style="position:absolute;left:70px;top:64px;display:flex;align-items:center;gap:18px;color:#fff;font-weight:800;font-size:34px"><img src="file://{pub}/favicon.svg" width="64" height="64">BPM Playlist Generator</div>
 <div style="position:absolute;left:70px;top:210px;color:#f2f9fa;font-size:112px;line-height:.98;font-weight:900;font-style:italic;letter-spacing:-4px;width:700px">Loop op het ritme.</div>
 <div style="position:absolute;right:60px;top:190px;width:390px;background:#fff;border-radius:14px;box-shadow:0 20px 40px -20px #000;text-align:center;padding-bottom:22px">
 <div style="background:#19b9d3;color:#0d2b33;font-weight:800;font-size:24px;padding:10px 0;border-radius:14px 14px 0 0">BPM</div>

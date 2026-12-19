@@ -1,4 +1,4 @@
-# BPM Playlist Maker
+# BPM Playlist Generator
 
 Live: https://bpm-playlist-maker.pages.dev/
 

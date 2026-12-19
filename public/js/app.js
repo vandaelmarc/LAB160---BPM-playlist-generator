@@ -23,8 +23,6 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 
-const cover = () => h("div", { class: "cover" });
-
 // ---------- staat ----------
 const state = { all: [], shown: 0, results: [], playlist: loadDraft(), dragFrom: -1 };
 
@@ -185,7 +183,6 @@ function renderResults() {
       return h(
         "li",
         { class: "row" },
-        cover(),
         h("div", { class: "meta" }, h("strong", {}, c.title), h("span", {}, c.year ? `${c.artist} · ${c.year}` : c.artist)),
         h("div", { class: "bpm" }, `${c.bpm}`),
         h("button", { type: "button", class: "add", disabled: inList, title: inList ? t("results.added") : t("results.add"), "aria-label": `${inList ? t("results.added") : t("results.add")}: ${c.title}`, onclick: () => addCandidate(c) }, inList ? "\u2713" : "+"),
@@ -235,7 +232,6 @@ function renderPlaylist() {
         "li",
         { class: "row", draggable: "true" },
         h("span", { class: "grip", "aria-hidden": "true" }, "⋮⋮"),
-        cover(),
         h("div", { class: "meta" }, h("strong", {}, item.title), h("span", {}, item.artist)),
         h("div", { class: "bpm" }, item.bpm != null ? `${item.bpm}` : "–"),
         h(

@@ -1,25 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BPM Playlist">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="BPM Playlist">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff5f6d"/>
-      <stop offset="1" stop-color="#ff9500"/>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A" />
+      <stop offset="100%" stop-color="#E11D64" />
     </linearGradient>
+    <filter id="icon-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8A0E3A" flood-opacity="0.25" />
+    </filter>
+    <!-- Ingebouwde CSS-animatie voor ritmische puls -->
+    <style>
+      .pulse-inner,
+      .pulse-middle,
+      .pulse-outer {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: rhythm-pulse 1s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+      }
+      .pulse-middle { animation-delay: 0.12s; }
+      .pulse-outer { animation-delay: 0.24s; }
+      @keyframes rhythm-pulse {
+        0%, 100% { transform: scale(1) translateX(0); opacity: 1; }
+        35% { transform: scale(1.07) translateX(3px); opacity: 0.92; }
+        60% { transform: scale(0.98) translateX(0); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-inner, .pulse-middle, .pulse-outer { animation: none; }
+      }
+    </style>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <!-- geluidsgolf onder de loper -->
-  <path d="M6 56h9l3-5 4 9 4-12 3 8h5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- muzieknoot -->
-  <g fill="#fff" fill-opacity=".85"><circle cx="13" cy="25" r="2.6"/><rect x="14.6" y="14" width="1.8" height="11"/><path d="M16.4 14c3 0 4.6 1.6 4.6 4.2-1.4-1.2-2.6-1.6-4.6-1.6z"/></g>
-  <!-- loper -->
-  <g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M36 23 31 37"/>
-    <path d="M35 26l7 4 5-5"/>
-    <path d="M34 26l-7 3-4 6"/>
-    <path d="M31 37l8 4-2 10"/>
-    <path d="M31 37l-7 8-10 2"/>
+  <rect x="8" y="8" width="224" height="224" rx="48" fill="url(#bg-gradient)" />
+  <g filter="url(#icon-shadow)" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path class="pulse-outer" d="M 74 90 V 66 C 74 58 83 53 90 57 L 182 113 C 189 117 189 123 182 127 L 90 183 C 83 187 74 182 74 174 V 150" />
+    <path class="pulse-middle" d="M 96 86 L 154 120 L 96 154" />
+    <path class="pulse-inner" d="M 74 103 L 104 120 L 74 137 Z" fill="#FFFFFF" stroke-width="6" />
   </g>
-  <circle cx="38" cy="15" r="5.6" fill="#fff"/>
-  <!-- koptelefoon -->
-  <path d="M33.6 16c-.6-6.4 5.6-9 9-4.6" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round"/>
-  <rect x="31" y="14.4" width="4.6" height="7" rx="2.2" fill="#1d1d1f"/>
 </svg>

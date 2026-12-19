@@ -183,7 +183,7 @@ function shell({ lang, headHtml, homeHref, langsHtml, body }) {
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="${homeHref}"><img src="/logo.svg" alt="" width="28" height="28"><span>${esc(D["app.name"])}</span></a>
+    <a class="brand" href="${homeHref}"><img src="/logo.svg" alt="" width="44" height="44"><span>${esc(D["app.name"])}</span></a>
     ${langsHtml}
   </header>
   <main>

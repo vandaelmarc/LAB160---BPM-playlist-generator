@@ -23,19 +23,7 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 
-function safeImage(url) {
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" && (u.hostname === "i.scdn.co" || u.hostname.endsWith(".scdn.co")) ? u.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function cover(url) {
-  const src = safeImage(url);
-  return src ? h("img", { class: "cover", src, alt: "", loading: "lazy", width: 44, height: 44 }) : h("div", { class: "cover" });
-}
+const cover = () => h("div", { class: "cover" });
 
 // ---------- staat ----------
 const state = { all: [], shown: 0, results: [], playlist: loadDraft(), dragFrom: -1 };
@@ -52,8 +40,6 @@ function loadDraft() {
         artist: String(i.artist),
         bpm: Number.isFinite(i.bpm) ? i.bpm : null,
         uri: i.uri,
-        image: safeImage(i.image),
-        durationMs: Number(i.durationMs) || 0,
       }));
     return { items };
   } catch {
@@ -116,7 +102,7 @@ const currentYears = () => [Number($("year-from").value), Number($("year-to").va
 // ---------- zoeken in de lokale BPM-lijst ----------
 // De lijst staat als bestanden op deze site (public/data, per blok van 10 BPM) en is een bewerking van
 // "Almost a million Spotify tracks" (Zenodo, CC BY 4.0). Zoeken is dus een filter in de browser: geen
-// externe aanvragen, geen limieten. Spotify is alleen nog nodig om de playlist aan te maken.
+// externe aanvragen, geen limieten.
 const dataCache = new Map();
 function loadData(name) {
   if (!dataCache.has(name)) {
@@ -199,7 +185,7 @@ function renderResults() {
       return h(
         "li",
         { class: "row" },
-        cover(c.image),
+        cover(),
         h("div", { class: "meta" }, h("strong", {}, c.title), h("span", {}, c.year ? `${c.artist} · ${c.year}` : c.artist)),
         h("div", { class: "bpm" }, `${c.bpm}`),
         h("button", { type: "button", class: "add", disabled: inList, title: inList ? t("results.added") : t("results.add"), "aria-label": `${inList ? t("results.added") : t("results.add")}: ${c.title}`, onclick: () => addCandidate(c) }, inList ? "\u2713" : "+"),
@@ -213,7 +199,7 @@ function renderResults() {
 }
 
 function addCandidate(c, quiet = false) {
-  return addToPlaylist({ title: c.title, artist: c.artist, bpm: c.bpm, uri: c.uri, image: c.image, durationMs: c.durationMs }, quiet);
+  return addToPlaylist({ title: c.title, artist: c.artist, bpm: c.bpm, uri: c.uri }, quiet);
 }
 
 // ---------- playlist ----------
@@ -227,8 +213,6 @@ function addToPlaylist(t, quiet = false) {
     artist: t.artist,
     bpm: t.bpm ?? null,
     uri: t.uri,
-    image: safeImage(t.image),
-    durationMs: t.durationMs || 0,
   });
   if (!quiet) {
     renderPlaylist();
@@ -251,7 +235,7 @@ function renderPlaylist() {
         "li",
         { class: "row", draggable: "true" },
         h("span", { class: "grip", "aria-hidden": "true" }, "⋮⋮"),
-        cover(item.image),
+        cover(),
         h("div", { class: "meta" }, h("strong", {}, item.title), h("span", {}, item.artist)),
         h("div", { class: "bpm" }, item.bpm != null ? `${item.bpm}` : "–"),
         h(
@@ -282,10 +266,7 @@ function renderPlaylist() {
     }),
   );
 
-  const parts = [t("pl.count", { n: items.length })];
-  const totalMs = items.reduce((sum, i) => sum + i.durationMs, 0);
-  if (items.length && totalMs > 0) parts.push(L.formatDuration(totalMs));
-  $("pl-summary").textContent = items.length ? parts.join(" · ") : t("pl.empty");
+  $("pl-summary").textContent = items.length ? t("pl.count", { n: items.length }) : t("pl.empty");
   if (state.results.length) renderResults();
   updateSteps();
 }

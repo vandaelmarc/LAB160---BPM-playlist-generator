@@ -29,41 +29,13 @@ await test("normKey negeert accenten, (remaster), feat. en hoofdletters", () => 
   assert.equal(L.normKey("Song feat. X", "A & B"), L.normKey("Song", "A and B"));
 });
 
-await test("releaseYear en yearMatches", () => {
-  assert.equal(L.releaseYear("1999"), 1999);
-  assert.equal(L.releaseYear("1999-05"), 1999);
-  assert.equal(L.releaseYear("1999-05-21"), 1999);
-  assert.equal(L.releaseYear("onbekend"), null);
-  assert.equal(L.releaseYear(undefined), null);
+await test("yearMatches", () => {
   assert.equal(L.yearMatches(1985, 1980, 1989), true);
   assert.equal(L.yearMatches(1980, 1980, 1989), true);
   assert.equal(L.yearMatches(1989, 1980, 1989), true);
   assert.equal(L.yearMatches(1990, 1980, 1989), false);
   assert.equal(L.yearMatches(1985, 1989, 1980), true);
   assert.equal(L.yearMatches(null, 1950, 2026), false);
-});
-
-await test("pickBestMatch kiest het juiste nummer en weigert verkeerde artiest", () => {
-  const tracks = [
-    { uri: uri("a"), name: "Blinding Lights", artists: ["Some Cover Band"] },
-    { uri: uri("b"), name: "Blinding Lights - Remastered", artists: ["The Weeknd"] },
-  ];
-  assert.equal(L.pickBestMatch(tracks, { title: "Blinding Lights", artist: "The Weeknd" }).uri, uri("b"));
-  assert.equal(L.pickBestMatch(tracks, { title: "Other Song", artist: "The Weeknd" }), null);
-  assert.equal(L.pickBestMatch([{ uri: "spotify:track:short", name: "X", artists: ["Y"] }], { title: "X", artist: "Y" }), null);
-});
-
-await test("buildSearchQuery en mapSpotifyTracks", () => {
-  assert.equal(L.buildSearchQuery({ title: 'Song (Live) "x"', artist: "A: B" }), "track:Song x artist:A B");
-  assert.equal(L.buildSearchQuery({ title: "", artist: "A" }), "");
-  assert.equal(L.buildSearchQuery({ q: "  hello   world " }), "hello world");
-  assert.equal(L.buildSearchQuery({ q: "x".repeat(300) }).length, 100);
-  const mapped = L.mapSpotifyTracks({ tracks: { items: [
-    { uri: uri("a"), name: "N", artists: [{ name: "R" }], album: { name: "Al", release_date: "1987-03-02", images: [{ url: "u1" }, { url: "u2" }] }, duration_ms: 5 },
-    { uri: "spotify:track:bad", name: "X" }, null,
-  ] } });
-  assert.deepEqual(mapped, [{ uri: uri("a"), name: "N", artists: ["R"], album: "Al", image: "u2", durationMs: 5, year: 1987 }]);
-  assert.deepEqual(L.mapSpotifyTracks(null), []);
 });
 
 await test("spotifyIdFromUri", () => {
@@ -94,12 +66,6 @@ await test("toCsv: quotes, formule-injectie en Spotify-links", () => {
   assert.match(csv, /https:\/\/open\.spotify\.com\/track\/a{22}/);
 });
 
-await test("formatDuration", () => {
-  assert.equal(L.formatDuration(215000), "3:35");
-  assert.equal(L.formatDuration(3723000), "1u 02m");
-});
-
-// ---------------- PKCE ----------------
 await test("dataBuckets: blokken van 10 BPM die bpm ± marge afdekken", () => {
   assert.deepEqual(L.dataBuckets(120, 0), [120]);
   assert.deepEqual(L.dataBuckets(119, 2), [110, 120]);
@@ -222,7 +188,5 @@ await test("seo: de tool-pagina bevat de echte tekst in de HTML (niet pas na Jav
     assert.ok(!/data-i18n="[^"]+"[^>]*><\/(p|span|h2|button|summary)>/.test(h), `${u}: lege vertaalelementen`);
   }
 });
-
-// ---------------- proxy ----------------
 
 console.log(`\n${passed} tests geslaagd`);

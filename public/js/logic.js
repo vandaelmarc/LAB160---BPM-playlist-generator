@@ -43,12 +43,6 @@ export function tempoMatches(tempo, bpm, tolerance) {
 
 export const MIN_YEAR = 1950;
 
-/** Jaartal uit een Spotify-releasedatum ("1999", "1999-05" of "1999-05-21"), anders null. */
-export function releaseYear(date) {
-  const m = /^(\d{4})(?:-\d{2}(?:-\d{2})?)?$/.exec(String(date ?? ""));
-  return m ? Number(m[1]) : null;
-}
-
 /** Valt het jaar binnen het gekozen bereik (beide grenzen inbegrepen)? */
 export function yearMatches(year, from, to) {
   if (!Number.isInteger(year)) return false;
@@ -62,57 +56,6 @@ export const SPOTIFY_TRACK_URI = /^spotify:track:[A-Za-z0-9]{22}$/;
 
 export function spotifyIdFromUri(uri) {
   return SPOTIFY_TRACK_URI.test(String(uri)) ? String(uri).split(":")[2] : "";
-}
-
-/** Kiest uit Spotify-zoekresultaten het nummer dat echt overeenkomt, anders null. */
-export function pickBestMatch(tracks, item) {
-  const wantTitle = normText(item.title);
-  const wantArtist = normText(item.artist);
-  for (const t of tracks || []) {
-    if (!t || !SPOTIFY_TRACK_URI.test(String(t.uri))) continue;
-    const gotTitle = normText(t.name);
-    const titleOk = gotTitle === wantTitle || gotTitle.startsWith(wantTitle) || wantTitle.startsWith(gotTitle);
-    const artistOk = (t.artists || []).some((a) => {
-      const g = normText(a);
-      return g && (wantArtist.includes(g) || g.includes(wantArtist));
-    });
-    if (titleOk && artistOk) return t;
-  }
-  return null;
-}
-
-function searchTerm(s) {
-  // Haalt tekens weg die de Spotify-zoeksyntax kunnen verstoren, en (remaster)-achtervoegsels.
-  return String(s ?? "").replace(/\(.*?\)|\[.*?\]/g, " ").replace(/["':\\]/g, " ").replace(/\s+/g, " ").trim();
-}
-
-/** Zoekopdracht voor Spotify: op titel + artiest, of vrije tekst. */
-export function buildSearchQuery({ title, artist, q }) {
-  if (title != null) {
-    const t = searchTerm(title).slice(0, 120);
-    const a = searchTerm(artist).slice(0, 120);
-    return t && a ? `track:${t} artist:${a}` : "";
-  }
-  return searchTerm(q).slice(0, 100);
-}
-
-/** Zet een Spotify-zoekantwoord om naar een slank formaat. */
-export function mapSpotifyTracks(data) {
-  const items = Array.isArray(data?.tracks?.items) ? data.tracks.items : [];
-  return items
-    .filter((t) => t && typeof t.uri === "string" && SPOTIFY_TRACK_URI.test(t.uri))
-    .map((t) => {
-      const images = t.album?.images || [];
-      return {
-        uri: t.uri,
-        name: String(t.name ?? ""),
-        artists: (t.artists || []).map((a) => String(a?.name ?? "")),
-        album: String(t.album?.name ?? ""),
-        image: images.length ? String(images[Math.min(1, images.length - 1)].url ?? "") : "",
-        durationMs: Number(t.duration_ms) || 0,
-        year: releaseYear(t.album?.release_date),
-      };
-    });
 }
 
 export function moveItem(arr, from, to) {
@@ -147,14 +90,6 @@ export function sortTracks(tracks, mode, rand = Math.random) {
     default:
       return copy;
   }
-}
-
-export function formatDuration(ms) {
-  const total = Math.round((ms || 0) / 1000);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  return h ? `${h}u ${String(m).padStart(2, "0")}m` : `${m}:${String(s).padStart(2, "0")}`;
 }
 
 function csvCell(v) {
@@ -257,7 +192,7 @@ export function filterRows(rows, { bpm, tol, lo, hi, from, to, genreSet, exclude
     const key = normKey(title, artist);
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ key, title, artist, bpm: Math.round(tempo), year, popularity, uri: `spotify:track:${id}`, image: "", durationMs: 0, distance: Math.abs(tempo - bpm) });
+    out.push({ key, title, artist, bpm: Math.round(tempo), year, popularity, uri: `spotify:track:${id}`, distance: Math.abs(tempo - bpm) });
   }
   return out.sort((a, b) => b.popularity - a.popularity || a.distance - b.distance);
 }

@@ -147,6 +147,8 @@ button.add:disabled { background: var(--fill); color: var(--muted); opacity: 1; 
 
 /* uitleg-animatie */
 .demo { margin: 36px 0 8px; }
+.video-link { margin: 14px 0 0; text-align: center; }
+.video-link a { color: var(--on-photo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .demo h2, .faq h2 { margin: 0 0 14px; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--on-photo); }
 .screen { position: relative; height: 240px; background: var(--card); border-radius: 22px; overflow: hidden; }
 .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; text-align: center; opacity: 0; animation: scene 30s infinite; }

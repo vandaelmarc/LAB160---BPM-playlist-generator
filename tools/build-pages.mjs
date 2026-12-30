@@ -88,6 +88,18 @@ function footNav(lang) {
   return `<nav class="footnav" aria-label="${esc(ui.footnavLabel)}">${all.join(" · ")}</nav>`;
 }
 
+// ---------- voettekst: dezelfde als op de andere LAB160-sites ----------
+const FOOT = { nl: { t: "Echt geen weer om te lopen?", d: "Train binnen met Claire in de LAB160 Viking Workout. Gratis en zonder account.", p: "Privacy", c: "Contact", n: "Geen cookies, geen tracking" },
+ en: { t: "No weather for a run?", d: "Train indoors with Claire in the LAB160 Viking Workout. Free, no account needed.", p: "Privacy", c: "Contact", n: "No cookies, no tracking" },
+ fr: { t: "Pas un temps à courir ?", d: "Entraîne-toi à l'intérieur avec Claire dans le LAB160 Viking Workout. Gratuit et sans compte.", p: "Vie privée", c: "Contact", n: "Pas de cookies, pas de pistage" },
+ de: { t: "Kein Wetter zum Laufen?", d: "Trainiere drinnen mit Claire im LAB160 Viking Workout. Kostenlos und ohne Konto.", p: "Datenschutz", c: "Kontakt", n: "Keine Cookies, kein Tracking" } };
+function labFoot(lang) {
+  const x = FOOT[lang], D = dictionaries[lang];
+  return `<a class="lf-promo" href="https://lab160-workout.pages.dev/" target="_blank" rel="noopener"><img src="/lab160-workout.png" alt="" width="52" height="52"><span><b>${x.t}</b><small>${x.d}</small></span><i aria-hidden="true">→</i></a>
+<div class="lf-row"><a class="lf-brand" href="https://lab160.eu" target="_blank" rel="noopener"><b>LAB160</b><span>Keep moving on</span></a><nav aria-label="LAB160"><a href="/privacy/#${lang}">${x.p}</a><a href="mailto:info@lab160.eu">${x.c}</a></nav></div>
+<div class="lf-note"><p>${esc(D["footer.pre"])} <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a>, <a href="https://github.com/gdstudio-org/Embeat" target="_blank" rel="noopener">Embeat</a> ${esc(D["footer.post"])}</p><p>${esc(D["footer.photo"])}: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p><p>© 2026 LAB160 · ${x.n}</p></div>`;
+}
+
 // ---------- tool-pagina per taal ----------
 function i18nFill(html, lang) {
   const D = dictionaries[lang];
@@ -159,7 +171,8 @@ for (const lang of LANGS) {
     .replace("{{home}}", toolPath(lang))
     .replace("{{langs}}", langNav(lang, alts))
     .replace("{{explore}}", exploreBlock(lang))
-    .replace("{{footnav}}", footNav(lang));
+    .replace("{{footnav}}", footNav(lang))
+    .replace("{{labfoot}}", labFoot(lang));
   html = i18nFill(html, lang);
   if (html.includes("{{")) throw new Error("onopgeloste placeholder in tool-pagina " + lang);
   write(toolPath(lang), html);
@@ -189,10 +202,9 @@ function shell({ lang, headHtml, homeHref, langsHtml, body }) {
   <main>
     ${body.main}
   </main>
-  <footer>
+  <footer class="lf">
     ${footNav(lang)}
-    <p><span>${esc(D["footer.pre"])}</span> <a href="https://zenodo.org/records/11453410" target="_blank" rel="noopener">Almost a million Spotify tracks</a>, <a href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset</a>, <a href="https://github.com/gdstudio-org/Embeat" target="_blank" rel="noopener">Embeat</a> <span>${esc(D["footer.post"])}</span></p>
-    <p class="credit"><span>${esc(D["footer.photo"])}</span>: <a href="https://www.pexels.com/nl-nl/foto/vrouw-mevrouw-berg-wandelen-5733614/" target="_blank" rel="noopener">Gregory Costa / Pexels</a></p>
+    ${labFoot(lang)}
   </footer>
 </body>
 </html>

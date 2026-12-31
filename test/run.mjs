@@ -144,10 +144,12 @@ const PUB = path.resolve("public");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const pages = walk(PUB).filter((f) => f.endsWith("index.html"));
 const urlOf = (f) => "/" + path.relative(PUB, path.dirname(f)).split(path.sep).filter(Boolean).join("/") + (path.relative(PUB, path.dirname(f)) ? "/" : "");
+// De privacypagina staat bewust op noindex en hoort dus niet bij de SEO-pagina's of in de sitemap.
+const seoPages = pages.filter((f) => urlOf(f) !== "/privacy/");
 
 await test("seo: elke pagina heeft titel, beschrijving, canonical, hreflang (4 talen + x-default), Open Graph en geldige JSON-LD", () => {
-  assert.equal(pages.length, 40);
-  for (const f of pages) {
+  assert.equal(seoPages.length, 40);
+  for (const f of seoPages) {
     const h = fs.readFileSync(f, "utf8");
     const own = urlOf(f);
     const title = h.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -176,8 +178,15 @@ await test("seo: interne links werken en hreflang-paren zijn wederzijds", () => 
 
 await test("seo: sitemap bevat alle pagina's en robots.txt wijst ernaar", () => {
   const sm = fs.readFileSync(path.join(PUB, "sitemap.xml"), "utf8");
-  for (const f of pages) assert.ok(sm.includes(`<loc>https://bpm-playlist-maker.pages.dev${urlOf(f)}</loc>`), urlOf(f));
+  for (const f of seoPages) assert.ok(sm.includes(`<loc>https://bpm-playlist-maker.pages.dev${urlOf(f)}</loc>`), urlOf(f));
   assert.match(fs.readFileSync(path.join(PUB, "robots.txt"), "utf8"), /Sitemap: https:\/\/bpm-playlist-maker\.pages\.dev\/sitemap\.xml/);
+});
+
+await test("privacypagina: noindex, niet in de sitemap en in alle vier talen", () => {
+  const h = fs.readFileSync(path.join(PUB, "privacy", "index.html"), "utf8");
+  assert.ok(h.includes('<meta name="robots" content="noindex">'));
+  assert.ok(!fs.readFileSync(path.join(PUB, "sitemap.xml"), "utf8").includes("/privacy/"));
+  for (const l of ["nl", "en", "fr", "de"]) assert.ok(h.includes(`<article id="${l}" lang="${l}">`), l);
 });
 
 await test("seo: de tool-pagina bevat de echte tekst in de HTML (niet pas na JavaScript), in elke taal", () => {

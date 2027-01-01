@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Laden…</string>
+    <string name="offline">Geen verbinding.\nTik om opnieuw te proberen.</string>
+    <string name="saved">CSV bewaard</string>
+    <string name="notsaved">Bewaren mislukt</string>
+    <string name="update">Nieuwe versie %1$s: tik om bij te werken</string>
+    <string name="updatefail">Bijwerken mislukt. Tik om opnieuw te proberen.</string>
+</resources>

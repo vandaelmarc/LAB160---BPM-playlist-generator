@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Chargement…</string>
+    <string name="offline">Pas de connexion.\nTouche l\'écran pour réessayer.</string>
+    <string name="saved">CSV enregistré</string>
+    <string name="notsaved">Échec de l\'enregistrement</string>
+    <string name="update">Nouvelle version %1$s : touche pour mettre à jour</string>
+    <string name="updatefail">Échec de la mise à jour. Touche pour réessayer.</string>
+</resources>

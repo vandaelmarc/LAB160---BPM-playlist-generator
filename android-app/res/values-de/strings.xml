@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Wird geladen…</string>
+    <string name="offline">Keine Verbindung.\nTippe, um es erneut zu versuchen.</string>
+    <string name="saved">CSV gespeichert</string>
+    <string name="notsaved">Speichern fehlgeschlagen</string>
+    <string name="update">Neue Version %1$s: zum Aktualisieren tippen</string>
+    <string name="updatefail">Aktualisierung fehlgeschlagen. Tippe, um es erneut zu versuchen.</string>
+</resources>

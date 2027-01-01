@@ -3,3 +3,8 @@ node_modules/
 .wrangler/
 __pycache__/
 .DS_Store
+
+# android-app: ondertekensleutel en bouwresultaten
+*.jks
+android-app/out/
+android-app/*.apk

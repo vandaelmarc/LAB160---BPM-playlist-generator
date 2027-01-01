@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Loading…</string>
+    <string name="offline">No connection.\nTap to try again.</string>
+    <string name="saved">CSV saved</string>
+    <string name="notsaved">Saving failed</string>
+    <string name="update">New version %1$s: tap to update</string>
+    <string name="updatefail">Update failed. Tap to try again.</string>
+</resources>

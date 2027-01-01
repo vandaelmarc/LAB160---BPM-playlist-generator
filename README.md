@@ -34,3 +34,7 @@ node tools/build-pages.mjs   # genereert de pagina's uit src/ en tools/content/
 npm test                     # unit-tests
 npx wrangler pages dev public
 ```
+
+## Android-app
+
+In `android-app/` staat een kleine app voor telefoon en tablet die de live site opent. Wijzigingen aan de site komen dus vanzelf mee. Details en uitbrengen: [android-app/README.md](android-app/README.md).
